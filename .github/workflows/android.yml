@@ -15,10 +15,14 @@ jobs:
       - run: npm install
       - name: Logo de pe site
         run: |
-          curl -fsSL -o /tmp/logo.png "https://clickfoodsibiu.ro/wp-content/uploads/2026/10/Logo-ClickFood-pentru-supermarketul-din-Sibiu.png" \
-          && convert -size 1024x1024 xc:'#FAF8F5' /tmp/logo.png -resize 640x640 -gravity center -composite assets/icon-only.png \
-          && convert -size 2732x2732 xc:'#FAF8F5' /tmp/logo.png -resize 1100x1100 -gravity center -composite assets/splash.png \
-          || echo "Folosesc iconița provizorie"
+          mkdir -p assets
+          if curl -fsSL -o /tmp/logo.png "https://clickfoodsibiu.ro/wp-content/uploads/2026/10/Logo-ClickFood-pentru-supermarketul-din-Sibiu.png"; then
+            convert -size 1024x1024 xc:'#FAF8F5' /tmp/logo.png -resize 640x640 -gravity center -composite assets/icon-only.png
+            convert -size 2732x2732 xc:'#FAF8F5' /tmp/logo.png -resize 1100x1100 -gravity center -composite assets/splash.png
+          else
+            convert -size 1024x1024 xc:'#26231f' assets/icon-only.png
+            convert -size 2732x2732 xc:'#26231f' assets/splash.png
+          fi
       - run: npx cap add android
       - run: npx capacitor-assets generate --android --iconBackgroundColor '#FAF8F5' --splashBackgroundColor '#FAF8F5'
       - run: npx cap sync android

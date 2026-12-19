@@ -1,0 +1,14 @@
+{
+  "appId": "ro.clickfoodsibiu.app",
+  "appName": "Click Food",
+  "webDir": "www",
+  "backgroundColor": "#FAF8F5",
+  "server": {
+    "url": "https://clickfoodsibiu.ro",
+    "errorPath": "offline.html",
+    "allowNavigation": ["clickfoodsibiu.ro", "*.clickfoodsibiu.ro"]
+  },
+  "android": {
+    "backgroundColor": "#FAF8F5"
+  }
+}
